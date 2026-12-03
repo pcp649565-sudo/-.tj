@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ҳимоя.tj — Платформаи Амният ва Дастгирӣ</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #0f3d68;
+      --primary-dark: #092743;
+      --accent: #147d4c;
+      --danger: #c62828;
+      --text: #16202a;
+      --muted: #5c6b7a;
+      --border: #d9e1ea;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 16px 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      max-width: 1240px;
+      margin: 0 auto 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.4px;
+    }
+
+    .status-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #fff3cd;
+      color: #664d03;
+    }
+
+    .status-pill.verified {
+      background: #d1e7dd;
+      color: #0f5132;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .nav-btn.locked::after {
+      content: " 🔒";
+      font-size: 0.8rem;
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 61, 104, 0.05);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    p.desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 61, 104, 0.12);
+    }
+
+    .combo-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .combo-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hint-small {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .notice {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .notice-info {
+      background: #e7f1ff;
+      color: #084298;
+      border: 1px solid #b6d4fe;
+    }
+
+    .notice-warn {
+      background: #fff3cd;
+      color: #664d03;
+      border: 1px solid #ffecb5;
+    }
+
+    .notice-error {
+      background: #f8d7da;
+      color: #842029;
+      border: 1px solid #f5c2c7;
+    }
+
+    .notice-ok {
+      background: #d1e7dd;
+      color: #0f5132;
+      border: 1px solid #badbcc;
+    }
+
+    .list-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fafbfd;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .item-row {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #e9eef5;
+      color: var(--primary-dark);
+      margin-right: 6px;
+    }
+
+    .tag-verified {
+      background: #d1e7dd;
+      color: #0f5132;
+    }
+
+    .sos-big {
+      width: 100%;
+      padding: 18px;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <span>🛡️ Ҳимоя.tj</span>
+        <span class="badge">АМНИЯТ ВА ДАСТГИРӢ</span>
+      </div>
+      <div id="authStatusBadge" class="status-pill">● Регистратсия нашудааст</div>
+    </div>
+    <nav id="mainNav">
+      <button class="nav-btn active" data-target="sec-register">Регистратсия</button>
+      <button class="nav-btn locked" data-target="sec-specialists">Мутахассисон</button>
+      <button class="nav-btn locked" data-target="sec-appointments">Навбат ва Чек</button>
+      <button class="nav-btn locked" data-target="sec-chat">Чат ва Занг</button>
+      <button class="nav-btn locked" data-target="sec-sos">SOS Фаврӣ</button>
+      <button class="nav-btn locked" data-target="sec-admin">Сар-Админ</button>
+      <button class="nav-btn locked" data-target="sec-settings">Танзимот</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- БАХШИ 1: РЕГИСТРАТСИЯИ ҲАҚИҚӢ -->
+    <section id="sec-register" class="section active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Бақайдгирии воқеӣ барои вуруд ба система</h2>
+          <p class="desc">
+            Пеш аз бақайдгирии воқеӣ бахшҳои мутахассисон, навбатгирӣ ба духтур, чеккашӣ, чат, занг ва сигнали SOS қулф мемонанд.
+          </p>
+          <div id="regAlert"></div>
+          <form id="registerForm">
+            <div class="form-group">
+              <label for="regName">Ному насаби пурра *</label>
+              <input type="text" id="regName" placeholder="Ному насаби худро ворид кунед" required />
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">Почтаи электронӣ (Email) *</label>
+              <input type="email" id="regEmail" placeholder="example@gmail.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Рамзи воридшавӣ (Парол, на кам аз 6 аломат) *</label>
+              <input type="password" id="regPassword" minlength="6" placeholder="Рамзро ворид кунед" required />
+            </div>
+
+            <div class="form-group">
+              <label for="regPhone">Рақами телефон (+992) *</label>
+              <input type="tel" id="regPhone" placeholder="+992 __ ___ __ __" required />
+            </div>
+
+            <div class="form-group">
+              <label for="regRegionInput">Шаҳр ё ноҳия (интихоб кунед ё худатон нависед) *</label>
+              <div class="combo-row">
+                <select id="regRegionSelect" aria-label="Интихоби шаҳр ё ноҳия">
+                  <option value="">-- Аз рӯйхат интихоб кунед --</option>
+                  <optgroup label="Шаҳри Душанбе">
+                    <option value="Душанбе — Исмоили Сомонӣ">Душанбе — Исмоили Сомонӣ</option>
+                    <option value="Душанбе — Сино">Душанбе — Сино</option>
+                    <option value="Душанбе — Фирдавсӣ">Душанбе — Фирдавсӣ</option>
+                    <option value="Душанбе — Шоҳмансур">Душанбе — Шоҳмансур</option>
+                  </optgroup>
+                  <optgroup label="Ноҳияҳои тобеи марказ (НТМ)">
+                    <option value="Ваҳдат">Ваҳдат</option>
+                    <option value="Ҳисор">Ҳисор</option>
+                    <option value="Турсунзода">Турсунзода</option>
+                    <option value="Рӯдакӣ">Рӯдакӣ</option>
+                    <option value="Файзобод">Файзобод</option>
+                    <option value="Нуробод">Нуробод</option>
+                    <option value="Рашт">Рашт</option>
+                    <option value="Тоҷикобод">Тоҷикобод</option>
+                    <option value="Лахш">Лахш</option>
+                    <option value="Сангвор">Сангвор</option>
+                    <option value="Варзоб">Варзоб</option>
+                    <option value="Роғун">Роғун</option>
+                  </optgroup>
+                  <optgroup label="Вилояти Суғд">
+                    <option value="Хуҷанд">Хуҷанд</option>
+                    <option value="Истаравшан">Истаравшан</option>
+                    <option value="Панҷакент">Панҷакент</option>
+                    <option value="Конибодом">Конибодом</option>
+                    <option value="Исфара">Исфара</option>
+                    <option value="Бӯстон">Бӯстон</option>
+                    <option value="Гулистон">Гулистон</option>
+                    <option value="Истиқлол">Истиқлол</option>
+                    <option value="Бобоҷон Ғафуров">Бобоҷон Ғафуров</option>
+                    <option value="Ҷаббор Расулов">Ҷаббор Расулов</option>
+                    <option value="Спитамен">Спитамен</option>
+                    <option value="Зафаробод">Зафаробод</option>
+                    <option value="Мастчоҳ">Мастчоҳ</option>
+                    <option value="Кӯҳистони Мастчоҳ">Кӯҳистони Мастчоҳ</option>
+                    <option value="Айнӣ">Айнӣ</option>
+                    <option value="Шаҳристон">Шаҳристон</option>
+                    <option value="Деваштич">Деваштич</option>
+                    <option value="Ашт">Ашт</option>
+                  </optgroup>
+                  <optgroup label="Вилояти Хатлон">
+                    <option value="Бохтар">Бохтар</option>
+                    <option value="Кӯлоб">Кӯлоб</option>
+                    <option value="Норак">Норак</option>
+                    <option value="Левакант">Левакант</option>
+                    <option value="Кӯшониён">Кӯшониён</option>
+                    <option value="Вахш">Вахш</option>
+                    <option value="Ёвон">Ёвон</option>
+                    <option value="Хуросон">Хуросон</option>
+                    <option value="Ҷалолиддини Балхӣ">Ҷалолиддини Балхӣ</option>
+                    <option value="Абдураҳмони Ҷомӣ">Абдураҳмони Ҷомӣ</option>
+                    <option value="Дӯстӣ">Дӯстӣ</option>
+                    <option value="Қубодиён">Қубодиён</option>
+                    <option value="Шаҳритус">Шаҳритус</option>
+                    <option value="Носири Хусрав">Носири Хусрав</option>
+                    <option value="Панҷ">Панҷ</option>
+                    <option value="Фархор">Фархор</option>
+                    <option value="Ҳамадонӣ">Ҳамадонӣ</option>
+                    <option value="Восеъ">Восеъ</option>
+                    <option value="Данғара">Данғара</option>
+                    <option value="Темурмалик">Темурмалик</option>
+                    <option value="Муъминобод">Муъминобод</option>
+                    <option value="Ховалинг">Ховалинг</option>
+                    <option value="Балҷувон">Балҷувон</option>
+                    <option value="Кӯҳистони Хатлон">Кӯҳистони Хатлон</option>
+                    <option value="Ҷайҳун">Ҷайҳун</option>
+                  </optgroup>
+                  <optgroup label="Вилояти Мухтори Кӯҳистони Бадахшон (ВМКБ)">
+                    <option value="Хоруғ">Хоруғ</option>
+                    <option value="Дарвоз">Дарвоз</option>
+                    <option value="Ванҷ">Ванҷ</option>
+                    <option value="Рӯшон">Рӯшон</option>
+                    <option value="Шуғнон">Шуғнон</option>
+                    <option value="Роштқалъа">Роштқалъа</option>
+                    <option value="Ишкошим">Ишкошим</option>
+                    <option value="Мурғоб">Мурғоб</option>
+                  </optgroup>
+                </select>
+                <input type="text" id="regRegionInput" placeholder="Ё худатон шаҳр/ноҳияро нависед" required />
+              </div>
+              <div class="hint-small">Метавонед аз рӯйхат интихоб кунед ё номи шаҳру ноҳияро худатон дастӣ нависед.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="regDocId">Рақами ҳуҷҷат / коди тасдиқ *</label>
+              <input type="text" id="regDocId" placeholder="Коди тасдиқи ҳувият" required />
+            </div>
+
+            <div class="form-group">
+              <label for="regRole">Касб ё нақш дар платформа *</label>
+              <select id="regRole" required>
+                <option value="">-- Касб ё нақшро интихоб кунед --</option>
+                <option value="Шаҳрванд">Шаҳрванд</option>
+                <option value="Духтур (Табиб)">Духтур (Табиб)</option>
+                <option value="Корманди Бонк">Корманди Бонк</option>
+                <option value="Ҳуқуқшинос / Адвокат">Ҳуқуқшинос / Адвокат</option>
+                <option value="Коршиноси Кибербехатарӣ">Коршиноси Кибербехатарӣ</option>
+                <option value="Корманди Милитсия (ВКД)">Корманди Милитсия (ВКД)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Сабти ном / Ворид шудан ба Firebase</button>
+            <button type="button" id="logoutBtn" class="btn btn-outline">Баромад</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Қоидаҳои амният ва пайвастшавӣ ба Firebase</h2>
+          <div class="list-box">
+            <div class="item-row">
+              <strong>Пайвасти абрӣ:</strong> Лоиҳа ба <code>himoya-2a002</code> (Firebase Auth + Cloud Firestore) пайваст карда шудааст.
+            </div>
+            <div class="item-row">
+              <strong>Регистратсияи ҳатмӣ:</strong> Дастрасӣ ба бахшҳои дохилӣ танҳо пас аз бақайдгирии воқеӣ кушода мешавад.
+            </div>
+            <div class="item-row">
+              <strong>Тасдиқи мутахассис ва нарх:</strong> Мутахассис пас аз санҷиш ва тасдиқи Сар-Админ бо акси воқеӣ, нишон ва нархи ноҳияи худ ворид мешавад.
+            </div>
+            <div class="item-row">
+              <strong>Назорати чекҳо ва файлҳо:</strong> Чек ба чат фиристода мешавад ва сабтҳои база аз тағйири худсарона муҳофизат мешаванд.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БАХШИ 2: МУТАХАССИСОНИ ТАСДИҚШУДА -->
+    <section id="sec-specialists" class="section">
+      <div id="guard-specialists" class="notice notice-warn">
+        Барои дидан ва илова кардани мутахассисон аввал регистратсияи воқеиро гузаред.
+      </div>
+      <div id="content-specialists" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Ворид кардани мутахассис (Барои санҷиши Сар-Админ)</h2>
+            <p class="desc">
+              Ҳар мутахассис бо касби ҷудогона, шаҳру ноҳия (интихоб ё навиштани дастӣ), акси воқеӣ, нишон ва нархи хизматрасонӣ дар Firebase сабт мешавад.
+            </p>
+            <form id="specialistForm">
+              <div class="form-group">
+                <label for="specName">Ному насаби мутахассис *</label>
+                <input type="text" id="specName" placeholder="Ному насаби пурра" required />
+              </div>
+              <div class="form-group">
+                <label for="specProfession">Касби мутахассис *</label>
+                <select id="specProfession" required>
+                  <option value="">-- Касбро интихоб кунед --</option>
+                  <option value="Духтур (Табиб)">Духтур (Табиб)</option>
+                  <option value="Корманди Бонк">Корманди Бонк</option>
+                  <option value="Ҳуқуқшинос / Адвокат">Ҳуқуқшинос / Адвокат</option>
+                  <option value="Коршиноси Кибербехатарӣ">Коршиноси Кибербехатарӣ</option>
+                  <option value="Корманди Милитсия (ВКД)">Корманди Милитсия (ВКД)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="specRegionInput">Шаҳр ё ноҳия (интихоб кунед ё худатон нависед) *</label>
+                <div class="combo-row">
+                  <select id="specRegionSelect" aria-label="Интихоби шаҳр ё ноҳияи мутахассис">
+                    <option value="">-- Аз рӯйхат интихоб кунед --</option>
+                    <optgroup label="Шаҳри Душанбе">
+                      <option value="Душанбе — Исмоили Сомонӣ">Душанбе — Исмоили Сомонӣ</option>
+                      <option value="Душанбе — Сино">Душанбе — Сино</option>
+                      <option value="Душанбе — Фирдавсӣ">Душанбе — Фирдавсӣ</option>
+                      <option value="Душанбе — Шоҳмансур">Душанбе — Шоҳмансур</option>
+                    </optgroup>
+                    <optgroup label="Ноҳияҳои тобеи марказ (НТМ)">
+                      <option value="Ваҳдат">Ваҳдат</option>
+                      <option value="Ҳисор">Ҳисор</option>
+                      <option value="Турсунзода">Турсунзода</option>
+                      <option value="Рӯдакӣ">Рӯдакӣ</option>
+                      <option value="Файзобод">Файзобод</option>
+                      <option value="Рашт">Рашт</option>
+                      <option value="Роғун">Роғун</option>
+                    </optgroup>
+                    <optgroup label="Вилояти Суғд">
+                      <option value="Хуҷанд">Хуҷанд</option>
+                      <option value="Истаравшан">Истаравшан</option>
+                      <option value="Панҷакент">Панҷакент</option>
+                      <option value="Конибодом">Конибодом</option>
+                      <option value="Исфара">Исфара</option>
+                      <option value="Бӯстон">Бӯстон</option>
+                      <option value="Гулистон">Гулистон</option>
+                      <option value="Бобоҷон Ғафуров">Бобоҷон Ғафуров</option>
+                      <option value="Ҷаббор Расулов">Ҷаббор Расулов</option>
+                      <option value="Мастчоҳ">Мастчоҳ</option>
+                      <option value="Айнӣ">Айнӣ</option>
+                    </optgroup>
+                    <optgroup label="Вилояти Хатлон">
+                      <option value="Бохтар">Бохтар</option>
+                      <option value="Кӯлоб">Кӯлоб</option>
+                      <option value="Норак">Норак</option>
+                      <option value="Кӯшониён">Кӯшониён</option>
+                      <option value="Вахш">Вахш</option>
+                      <option value="Ёвон">Ёвон</option>
+                      <option value="Восеъ">Восеъ</option>
+                      <option value="Данғара">Данғара</option>
+                      <option value="Фархор">Фархор</option>
+                      <option value="Ҳамадонӣ">Ҳамадонӣ</option>
+                      <option value="Панҷ">Панҷ</option>
+                      <option value="Шаҳритус">Шаҳритус</option>
+                    </optgroup>
+                    <optgroup label="ВМКБ">
+                      <option value="Хоруғ">Хоруғ</option>
+                      <option value="Дарвоз">Дарвоз</option>
+                      <option value="Ванҷ">Ванҷ</option>
+                      <option value="Рӯшон">Рӯшон</option>
+                      <option value="Ишкошим">Ишкошим</option>
+                      <option value="Мурғоб">Мурғоб</option>
+                    </optgroup>
+                  </select>
+                  <input type="text" id="specRegionInput" placeholder="Ё худатон нависед" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="specOrg">Муассиса / Бонк / Шуъба *</label>
+                <input type="text" id="specOrg" placeholder="Номи расмии муассиса ё бонк" required />
+              </div>
+              <div class="form-group">
+                <label for="specBadge">Нишон ё рақами шаҳодатнома *</label>
+                <input type="text" id="specBadge" placeholder="Нишон ё рақами ҳуҷҷати расмӣ" required />
+              </div>
+              <div class="form-group">
+                <label for="specPrice">Нархи муоина ё машварат (сомонӣ)</label>
+                <input type="number" id="specPrice" min="0" step="1" placeholder="Масалан: 50" />
+              </div>
+              <div class="form-group">
+                <label for="specPhoto">Акси воқеии мутахассис (JPG/PNG, то 2 МБ) *</label>
+                <input type="file" id="specPhoto" accept="image/jpeg,image/png" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Фиристодан барои тасдиқ</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Филтр ва рӯйхати мутахассисон</h2>
+            <div class="grid-2" style="gap: 10px; margin-bottom: 12px;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="filterProf">Филтр аз рӯи касб</label>
+                <select id="filterProf">
+                  <option value="ALL">Ҳамаи касбҳо</option>
+                  <option value="Духтур (Табиб)">Духтур (Табиб)</option>
+                  <option value="Корманди Бонк">Корманди Бонк</option>
+                  <option value="Ҳуқуқшинос / Адвокат">Ҳуқуқшинос / Адвокат</option>
+                  <option value="Коршиноси Кибербехатарӣ">Коршиноси Кибербехатарӣ</option>
+                  <option value="Корманди Милитсия (ВКД)">Корманди Милитсия (ВКД)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="filterRegion">Филтр аз рӯи шаҳр / ноҳия</label>
+                <input type="text" id="filterRegion" placeholder="Номи шаҳр ё ноҳияро нависед" />
+              </div>
+            </div>
+            <div id="specialistsList" class="list-box">
+              <div class="item-row">Ҳоло мутахассиси тасдиқшуда сабт нашудааст.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БАХШИ 3: НАВБАТ ВА ЧЕК -->
+    <section id="sec-appointments" class="section">
+      <div id="guard-appointments" class="notice notice-warn">
+        Барои гирифтани навбат ва сабти чек аввал регистратсияи воқеиро гузаред.
+      </div>
+      <div id="content-appointments" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Гирифтани вақти духтур ва сабти чек</h2>
+            <p class="desc">
+              Нархи муоина дар ҳамон лаҳзаи кандани чек дар базаи абрӣ сабт мешавад, то касе нархро худсарона тағйир дода натавонад.
+            </p>
+            <form id="appointmentForm">
+              <div class="form-group">
+                <label for="appDoctorSelect">Духтури тасдиқшударо интихоб кунед *</label>
+                <select id="appDoctorSelect" required>
+                  <option value="">-- Аз мутахассисони тасдиқшуда интихоб кунед --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="appDateTime">Сана ва вақт *</label>
+                <input type="datetime-local" id="appDateTime" required />
+              </div>
+              <div class="form-group">
+                <label for="appLockedPrice">Нархи сабтшудаи муоина (сомонӣ) *</label>
+                <input type="number" id="appLockedPrice" min="0" step="1" readonly required />
+              </div>
+              <div class="form-group">
+                <label for="appReceiptCode">Рақами чек ё тасдиқи пардохт *</label>
+                <input type="text" id="appReceiptCode" placeholder="Рақами чеки пардохтро ворид кунед" required />
+              </div>
+              <div class="form-group">
+                <label for="appReceiptFile">Акс ё PDF-и чек (то 3 МБ) *</label>
+                <input type="file" id="appReceiptFile" accept="image/jpeg,image/png,application/pdf" required />
+              </div>
+              <button type="submit" class="btn btn-success">Сабти навбат ва фиристодани чек ба чат</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Чекҳо ва навбатҳои сабтшуда (Тағйирнопазир)</h2>
+            <div id="receiptsList" class="list-box">
+              <div class="item-row">Ҳоло чеке сабт нашудааст.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БАХШИ 4: ЧАТ ВА ЗАНГ -->
+    <section id="sec-chat" class="section">
+      <div id="guard-chat" class="notice notice-warn">
+        Барои истифодаи чат, фиристодани файл ва занг аввал регистратсияи воқеиро гузаред.
+      </div>
+      <div id="content-chat" class="hidden">
+        <div class="card">
+          <h2>Чат, фиристодани файл ва занг</h2>
+          <p class="desc">
+            Файлу расмҳо пеш аз фиристодан аз рӯи намуд ва ҳаҷм санҷида мешаванд. Дар сурати қаллобӣ ё сӯиистифода шикоят фиристодан мумкин аст.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <button type="button" id="callBtn" class="btn btn-success">📞 Оғози занг</button>
+            <button type="button" id="hangupBtn" class="btn btn-outline">📵 Анҷоми занг</button>
+            <button type="button" id="reportAbuseBtn" class="btn btn-danger">⚠️ Шикоят ба Сар-Админ</button>
+          </div>
+          <div id="callStatus" class="notice notice-info">Ҳолати занг: Омода</div>
+          <div id="chatMessages" class="list-box" style="margin-bottom: 14px;">
+            <div class="item-row">Чат омода аст. Паём ё файл фиристед.</div>
+          </div>
+          <form id="chatForm">
+            <div class="form-group">
+              <label for="chatInput">Паём</label>
+              <input type="text" id="chatInput" placeholder="Паёми худро нависед..." />
+            </div>
+            <div class="form-group">
+              <label for="chatFile">Файл ё расм (JPG, PNG, PDF, MP3, OGG — то 5 МБ)</label>
+              <input type="file" id="chatFile" accept="image/jpeg,image/png,application/pdf,audio/mpeg,audio/ogg" />
+            </div>
+            <button type="submit" class="btn btn-primary">Фиристодан</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- БАХШИ 5: SOS ФАВРӢ -->
+    <section id="sec-sos" class="section">
+      <div id="guard-sos" class="notice notice-warn">
+        Барои ирсоли сигнали фаврии SOS аввал регистратсияи воқеиро гузаред.
+      </div>
+      <div id="content-sos" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Сигнали фаврии SOS бо локатсия</h2>
+            <p class="desc">
+              Ҳангоми пахш кардани тугмаи SOS координатҳои ҷории шумо (GPS) ва маълумоти корбари бақайдгирифташуда дар Firebase сабт мешаванд.
+            </p>
+            <div class="form-group">
+              <label for="sosNote">Тавсифи кӯтоҳи ҳолат</label>
+              <textarea id="sosNote" rows="3" placeholder="Масалан: таҳдид, ҳодисаи нохуш ё ниёз ба кумаки фаврӣ..."></textarea>
+            </div>
+            <button type="button" id="sendSosBtn" class="btn btn-danger sos-big">🚨 ИРСОЛИ СИГНАЛИ ФАВРИИ SOS</button>
+          </div>
+
+          <div class="card">
+            <h2>Сигналҳои ирсолшуда</h2>
+            <div id="sosList" class="list-box">
+              <div class="item-row">Ҳоло сигнали SOS ирсол нашудааст.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БАХШИ 6: САР-АДМИН -->
+    <section id="sec-admin" class="section">
+      <div id="guard-admin" class="notice notice-warn">
+        Барои ворид шудан ба панели Сар-Админ аввал регистратсияи воқеиро гузаред.
+      </div>
+      <div id="content-admin" class="hidden">
+        <div class="card">
+          <h2>Панели назорати Сар-Админ</h2>
+          <p class="desc">
+            Санҷиши дархостҳои мутахассисон (касб, акси воқеӣ, нишон, шаҳру ноҳия, нарх), назорати чекҳо ва баррасии шикоятҳои зидди фиреб.
+          </p>
+          <div class="form-group">
+            <label for="adminPassInput">Рамзи назоратии Сар-Админ</label>
+            <div style="display:flex; gap:8px;">
+              <input type="password" id="adminPassInput" placeholder="Рамзи Сар-Админро ворид кунед" />
+              <button type="button" id="unlockAdminBtn" class="btn btn-primary">Тасдиқ</button>
+            </div>
+          </div>
+          <div id="adminPanelBody" class="hidden">
+            <h3>Мутахассисон дар интизори тасдиқ</h3>
+            <div id="pendingSpecialistsList" class="list-box" style="margin-bottom: 16px;"></div>
+            <h3>Шикоятҳо ва ҳолатҳои қаллобӣ</h3>
+            <div id="moderationReportsList" class="list-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БАХШИ 7: ТАНЗИМОТ -->
+    <section id="sec-settings" class="section">
+      <div id="guard-settings" class="notice notice-warn">
+        Барои дидани танзимот аввал регистратсияи воқеиро гузаред.
+      </div>
+      <div id="content-settings" class="hidden">
+        <div class="card">
+          <h2>Танзимоти платформа ва ҳолати Firebase</h2>
+          <p class="desc">
+            Пайвастшавӣ ба лоиҳаи <strong>himoya-2a002</strong> фаъол аст.
+          </p>
+          <div id="profileSummary" class="notice notice-info">Маълумот боргирӣ мешавад...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      getDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // Калидҳои пайвастшавии Firebase-и шумо (himoya-2a002)
+    const firebaseConfig = {
+  apiKey: "AIzaSyDkemHcQvcJe3z7mew8Xtuo-6EeioLHx9g",
+  authDomain: "himoya-2a002.firebaseapp.com",
+  projectId: "himoya-2a002",
+  storageBucket: "himoya-2a002.firebasestorage.app",
+  messagingSenderId: "663499941135",
+  appId: "1:663499941135:web:2b2edc09488ed874848a7a",
+  measurementId: "G-QTCD5ZXNGL"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const ADMIN_ACCESS_CODE = "HIMOYA-SARB-2026";
+    const ALLOWED_FILE_TYPES = [
+      "image/jpeg",
+      "image/png",
+      "application/pdf",
+      "audio/mpeg",
+      "audio/ogg"
+    ];
+
+    const state = {
+      currentUser: null,
+      adminUnlocked: false,
+      specialists: [],
+      receipts: [],
+      messages: [],
+      sosAlerts: [],
+      reports: [],
+      unsubscribers: []
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function linkSelectAndInput(selectId, inputId) {
+      const sel = $(selectId);
+      const inp = $(inputId);
+      if (!sel || !inp) return;
+      sel.addEventListener("change", () => {
+        if (sel.value) {
+          inp.value = sel.value;
+        }
+      });
+    }
+
+    linkSelectAndInput("regRegionSelect", "regRegionInput");
+    linkSelectAndInput("specRegionSelect", "specRegionInput");
+
+    function showAlert(containerId, message, type = "info") {
+      const box = $(containerId);
+      if (!box) return;
+      box.innerHTML = `<div class="notice notice-${type}">${escapeHtml(message)}</div>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function clearListeners() {
+      state.unsubscribers.forEach((unsub) => {
+        try {
+          unsub();
+        } catch (_) {}
+      });
+      state.unsubscribers = [];
+    }
+
+    function startRealtimeSync() {
+      clearListeners();
+
+      const unsubSpecs = onSnapshot(collection(db, "specialists"), (snap) => {
+        state.specialists = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((item) => item.status !== "initialized");
+        renderSpecialists();
+        renderAdminPanel();
+      });
+
+      const unsubReceipts = onSnapshot(collection(db, "appointments_receipts"), (snap) => {
+        state.receipts = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((item) => item.status !== "initialized");
+        renderAppointments();
+      });
+
+      const unsubMessages = onSnapshot(
+        query(collection(db, "messages"), orderBy("createdAtMs", "asc")),
+        (snap) => {
+          state.messages = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .filter((item) => item.status !== "initialized");
+          renderMessages();
+        },
+        () => {
+          onSnapshot(collection(db, "messages"), (snap) => {
+            state.messages = snap.docs
+              .map((d) => ({ id: d.id, ...d.data() }))
+              .filter((item) => item.status !== "initialized");
+            renderMessages();
+          });
+        }
+      );
+
+      const unsubSos = onSnapshot(collection(db, "sos_alerts"), (snap) => {
+        state.sosAlerts = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((item) => item.status !== "initialized");
+        renderSosList();
+      });
+
+      state.unsubscribers.push(unsubSpecs, unsubReceipts, unsubMessages, unsubSos);
+    }
+
+    function updateGuards() {
+      const isLoggedIn = Boolean(state.currentUser);
+      const badge = $("authStatusBadge");
+
+      if (isLoggedIn) {
+        badge.textContent = `● Тасдиқшуда: ${state.currentUser.name} (${state.currentUser.role} • ${state.currentUser.region})`;
+        badge.classList.add("verified");
+      } else {
+        badge.textContent = "● Регистратсия нашудааст";
+        badge.classList.remove("verified");
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const target = btn.dataset.target;
+        if (target === "sec-register") {
+          btn.classList.remove("locked");
+        } else {
+          btn.classList.toggle("locked", !isLoggedIn);
+        }
+      });
+
+      const protectedSections = [
+        "specialists",
+        "appointments",
+        "chat",
+        "sos",
+        "admin",
+        "settings"
+      ];
+
+      protectedSections.forEach((key) => {
+        const guard = $(`guard-${key}`);
+        const content = $(`content-${key}`);
+        if (guard && content) {
+          guard.classList.toggle("hidden", isLoggedIn);
+          content.classList.toggle("hidden", !isLoggedIn);
+        }
+      });
+
+      if (isLoggedIn) {
+        $("profileSummary").innerHTML = `
+          <strong>Ном:</strong> ${escapeHtml(state.currentUser.name)}<br>
+          <strong>Email:</strong> ${escapeHtml(state.currentUser.email)}<br>
+          <strong>Телефон:</strong> ${escapeHtml(state.currentUser.phone)}<br>
+          <strong>Шаҳр / Ноҳия:</strong> ${escapeHtml(state.currentUser.region)}<br>
+          <strong>Касб / Нақш:</strong> ${escapeHtml(state.currentUser.role)}<br>
+          <strong>UID дар Firebase:</strong> <code>${escapeHtml(state.currentUser.uid)}</code>
+        `;
+      }
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.target;
+        if (targetId !== "sec-register" && !state.currentUser) {
+          showAlert("regAlert", "Аввал регистратсияи воқеиро пурра гузаред, то бахшҳои дохилӣ кушода шаванд.", "warn");
+          switchSection("sec-register");
+          return;
+        }
+        switchSection(targetId);
+      });
+    });
+
+    function switchSection(sectionId) {
+      document.querySelectorAll(".section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === sectionId);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.target === sectionId);
+      });
+    }
+
+    onAuthStateChanged(auth, async (fbUser) => {
+      if (!fbUser) {
+        clearListeners();
+        state.currentUser = null;
+        updateGuards();
+        return;
+      }
+
+      try {
+        const userSnap = await getDoc(doc(db, "users", fbUser.uid));
+        if (userSnap.exists()) {
+          state.currentUser = { uid: fbUser.uid, email: fbUser.email, ...userSnap.data() };
+        } else {
+          state.currentUser = {
+            uid: fbUser.uid,
+            email: fbUser.email || "",
+            name: fbUser.email || "Корбари Firebase",
+            phone: "",
+            region: "Тоҷикистон",
+            role: "Шаҳрванд"
+          };
+        }
+        updateGuards();
+        startRealtimeSync();
+      } catch (err) {
+        showAlert("regAlert", "Хатогӣ ҳангоми хондани профил: " + err.message, "error");
+      }
+    });
+
+    $("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = $("regName").value.trim();
+      const email = $("regEmail").value.trim();
+      const password = $("regPassword").value;
+      const phone = $("regPhone").value.trim();
+      const region = $("regRegionInput").value.trim();
+      const docId = $("regDocId").value.trim();
+      const role = $("regRole").value;
+
+      if (!name || !email || !password || !phone || !region || !docId || !role) {
+        showAlert("regAlert", "Ҳамаи майдонҳои ҳатмиро пур кунед.", "error");
+        return;
+      }
+
+      try {
+        let cred;
+        try {
+          cred = await createUserWithEmailAndPassword(auth, email, password);
+        } catch (createErr) {
+          if (createErr.code === "auth/email-already-in-use") {
+            cred = await signInWithEmailAndPassword(auth, email, password);
+          } else {
+            throw createErr;
+          }
+        }
+
+        const profileData = {
+          name,
+          email,
+          phone,
+          region,
+          docId,
+          role,
+          updatedAt: serverTimestamp()
+        };
+
+        await setDoc(doc(db, "users", cred.user.uid), profileData, { merge: true });
+        state.currentUser = { uid: cred.user.uid, ...profileData };
+        updateGuards();
+        startRealtimeSync();
+        showAlert("regAlert", "Бақайдгирии воқеӣ дар Firebase тасдиқ шуд. Ҳамаи бахшҳо кушода гаштанд.", "ok");
+      } catch (err) {
+        showAlert("regAlert", "Хатогии Firebase Auth/Firestore: " + err.message, "error");
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      clearListeners();
+      state.currentUser = null;
+      state.adminUnlocked = false;
+      $("adminPanelBody").classList.add("hidden");
+      $("registerForm").reset();
+      updateGuards();
+      switchSection("sec-register");
+      showAlert("regAlert", "Шумо аз аккаунт баромадед. Бахшҳои дохилӣ дубора қулф шуданд.", "info");
+    });
+
+    $("specialistForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.currentUser) return;
+
+      const regionText = $("specRegionInput").value.trim();
+      if (!regionText) {
+        alert("Шаҳр ё ноҳияро интихоб кунед ё худатон нависед.");
+        return;
+      }
+
+      const file = $("specPhoto").files[0];
+      if (!file || !["image/jpeg", "image/png"].includes(file.type) || file.size > 2 * 1024 * 1024) {
+        alert("Акс бояд JPG ё PNG ва то 2 МБ бошад.");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "specialists"), {
+          name: $("specName").value.trim(),
+          profession: $("specProfession").value,
+          region: regionText,
+          org: $("specOrg").value.trim(),
+          badge: $("specBadge").value.trim(),
+          price: Number($("specPrice").value || 0),
+          photoName: file.name,
+          verified: false,
+          submittedByUid: state.currentUser.uid,
+          createdAt: serverTimestamp()
+        });
+        $("specialistForm").reset();
+        alert("Дархости мутахассис дар Firebase сабт шуд ва барои санҷиши Сар-Админ фиристода шуд.");
+      } catch (err) {
+        alert("Хатогӣ ҳангоми сабт дар Firestore: " + err.message);
+      }
+    });
+
+    $("filterProf").addEventListener("change", renderSpecialists);
+    $("filterRegion").addEventListener("input", renderSpecialists);
+
+    function renderSpecialists() {
+      const profFilter = $("filterProf").value;
+      const regionFilter = $("filterRegion").value.trim().toLowerCase();
+      const verifiedSpecs = state.specialists.filter((s) => {
+        if (!s.verified) return false;
+        const matchProf = profFilter === "ALL" || s.profession === profFilter;
+        const matchRegion = !regionFilter || (s.region || "").toLowerCase().includes(regionFilter);
+        return matchProf && matchRegion;
+      });
+
+      const listEl = $("specialistsList");
+      if (verifiedSpecs.length === 0) {
+        listEl.innerHTML = `<div class="item-row">Мутахассиси тасдиқшуда мутобиқи филтр ёфт нашуд.</div>`;
+      } else {
+        listEl.innerHTML = verifiedSpecs
+          .map(
+            (s) => `
+          <div class="item-row">
+            <span class="tag tag-verified">✓ Тасдиқшуда</span>
+            <span class="tag">${escapeHtml(s.profession)}</span>
+            <strong>${escapeHtml(s.name)}</strong><br>
+            <span>Шаҳр / Ноҳия: ${escapeHtml(s.region)} | Муассиса: ${escapeHtml(s.org)}</span><br>
+            <span>Нишон: ${escapeHtml(s.badge)} | Акс: ${escapeHtml(s.photoName)}</span><br>
+            <strong>Нархи расмӣ: ${s.price > 0 ? s.price + " сомонӣ" : "Мувофиқи тартиб"}</strong>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      const docSelect = $("appDoctorSelect");
+      const doctors = state.specialists.filter((s) => s.verified && s.profession === "Духтур (Табиб)");
+      docSelect.innerHTML =
+        `<option value="">-- Аз духтурони тасдиқшуда интихоб кунед --</option>` +
+        doctors
+          .map(
+            (d) =>
+              `<option value="${d.id}" data-price="${d.price}">${escapeHtml(d.name)} (${escapeHtml(d.region)}) — ${d.price} сомонӣ</option>`
+          )
+          .join("");
+    }
+
+    $("appDoctorSelect").addEventListener("change", (e) => {
+      const opt = e.target.selectedOptions[0];
+      $("appLockedPrice").value = opt && opt.dataset.price ? opt.dataset.price : "";
+    });
+
+    $("appointmentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.currentUser) return;
+
+      const docSelect = $("appDoctorSelect");
+      const opt = docSelect.selectedOptions[0];
+      const file = $("appReceiptFile").files[0];
+
+      if (!opt || !opt.value) {
+        alert("Духтури тасдиқшударо интихоб кунед.");
+        return;
+      }
+      if (!file || !["image/jpeg", "image/png", "application/pdf"].includes(file.type) || file.size > 3 * 1024 * 1024) {
+        alert("Чек бояд JPG, PNG ё PDF ва то 3 МБ бошад.");
+        return;
+      }
+
+      const lockedPrice = Number($("appLockedPrice").value || 0);
+      const receiptCode = $("appReceiptCode").value.trim();
+
+      try {
+        await addDoc(collection(db, "appointments_receipts"), {
+          patient: state.currentUser.name,
+          patientUid: state.currentUser.uid,
+          region: state.currentUser.region,
+          doctorText: opt.textContent,
+          dateTime: $("appDateTime").value,
+          lockedPrice,
+          receiptCode,
+          fileName: file.name,
+          createdAt: serverTimestamp()
+        });
+
+        await addDoc(collection(db, "messages"), {
+          sender: "СИСТЕМА (ЧЕК)",
+          text: `Чек сабт шуд: ${receiptCode} | Нархи қайдшуда: ${lockedPrice} сомонӣ | Духтур: ${opt.textContent} | Файл: ${file.name}`,
+          time: new Date().toLocaleTimeString(),
+          createdAtMs: Date.now()
+        });
+
+        $("appointmentForm").reset();
+        alert("Навбат ва нархи сабтшуда бо чек дар Firebase сабт гардид.");
+      } catch (err) {
+        alert("Хатогӣ ҳангоми сабти чек: " + err.message);
+      }
+    });
+
+    function renderAppointments() {
+      const box = $("receiptsList");
+      if (state.receipts.length === 0) {
+        box.innerHTML = `<div class="item-row">Ҳоло чеке сабт нашудааст.</div>`;
+        return;
+      }
+      box.innerHTML = state.receipts
+        .map(
+          (r) => `
+        <div class="item-row">
+          <span class="tag tag-verified">🔒 Нарх қайд шуд: ${r.lockedPrice} сомонӣ</span>
+          <strong>Чек #${escapeHtml(r.receiptCode)}</strong><br>
+          <span>Бемор: ${escapeHtml(r.patient)} (${escapeHtml(r.region)})</span><br>
+          <span>Духтур: ${escapeHtml(r.doctorText)}</span><br>
+          <span>Вақт: ${escapeHtml(r.dateTime)} | Файл: ${escapeHtml(r.fileName)}</span>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    $("chatForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.currentUser) return;
+
+      const text = $("chatInput").value.trim();
+      const file = $("chatFile").files[0];
+
+      if (!text && !file) {
+        alert("Паём нависед ё файл интихоб кунед.");
+        return;
+      }
+
+      let fileInfo = "";
+      if (file) {
+        if (!ALLOWED_FILE_TYPES.includes(file.type)) {
+          alert("Ин намуди файл иҷозат дода намешавад.");
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          alert("Ҳаҷми файл набояд аз 5 МБ зиёд бошад.");
+          return;
+        }
+        fileInfo = ` [Файл: ${file.name}, ${(file.size / 1024).toFixed(1)} КБ]`;
+      }
+
+      try {
+        await addDoc(collection(db, "messages"), {
+          sender: `${state.currentUser.name} (${state.currentUser.role})`,
+          senderUid: state.currentUser.uid,
+          text: (text || "") + fileInfo,
+          time: new Date().toLocaleTimeString(),
+          createdAtMs: Date.now()
+        });
+        $("chatInput").value = "";
+        $("chatFile").value = "";
+      } catch (err) {
+        alert("Хатогӣ ҳангоми фиристодани паём: " + err.message);
+      }
+    });
+
+    function renderMessages() {
+      const box = $("chatMessages");
+      if (state.messages.length === 0) {
+        box.innerHTML = `<div class="item-row">Чат омода аст. Паём ё файл фиристед.</div>`;
+        return;
+      }
+      box.innerHTML = state.messages
+        .map(
+          (m) => `
+        <div class="item-row">
+          <strong>${escapeHtml(m.sender)}</strong> <span style="color:var(--muted);font-size:0.8rem;">(${escapeHtml(m.time)})</span><br>
+          <span>${escapeHtml(m.text)}</span>
+        </div>
+      `
+        )
+        .join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    $("callBtn").addEventListener("click", () => {
+      $("callStatus").className = "notice notice-ok";
+      $("callStatus").textContent = `Ҳолати занг: Занг бо иштироки ${state.currentUser.name} фаъол аст.`;
+    });
+
+    $("hangupBtn").addEventListener("click", () => {
+      $("callStatus").className = "notice notice-info";
+      $("callStatus").textContent = "Ҳолати занг: Занг ба анҷом расид.";
+    });
+
+    $("reportAbuseBtn").addEventListener("click", () => {
+      const reason = prompt("Сабаби шикоят ё қаллобиро кӯтоҳ нависед:");
+      if (!reason || !reason.trim()) return;
+      state.reports.push({
+        by: `${state.currentUser.name} (${state.currentUser.phone})`,
+        region: state.currentUser.region,
+        reason: reason.trim(),
+        time: new Date().toLocaleString()
+      });
+      renderAdminPanel();
+      alert("Шикоят барои баррасии Сар-Админ сабт шуд.");
+    });
+
+    $("sendSosBtn").addEventListener("click", () => {
+      if (!state.currentUser) return;
+      const note = $("sosNote").value.trim() || "Дархости фаврии SOS";
+
+      const saveSos = async (coordsText) => {
+        try {
+          await addDoc(collection(db, "sos_alerts"), {
+            user: `${state.currentUser.name} (${state.currentUser.phone})`,
+            userUid: state.currentUser.uid,
+            region: state.currentUser.region,
+            note,
+            coords: coordsText,
+            time: new Date().toLocaleString(),
+            createdAt: serverTimestamp()
+          });
+          $("sosNote").value = "";
+          alert("Сигнали SOS бо локатсия дар Firebase сабт шуд.");
+        } catch (err) {
+          alert("Хатогӣ ҳангоми фиристодани SOS: " + err.message);
+        }
+      };
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            saveSos(`Lat: ${pos.coords.latitude.toFixed(5)}, Lng: ${pos.coords.longitude.toFixed(5)}`);
+          },
+          () => {
+            saveSos(`Локатсияи дақиқ дастрас нашуд (Минтақа: ${state.currentUser.region})`);
+          }
+        );
+      } else {
+        saveSos(`GPS дастгирӣ намешавад (Минтақа: ${state.currentUser.region})`);
+      }
+    });
+
+    function renderSosList() {
+      const box = $("sosList");
+      if (state.sosAlerts.length === 0) {
+        box.innerHTML = `<div class="item-row">Ҳоло сигнали SOS ирсол нашудааст.</div>`;
+        return;
+      }
+      box.innerHTML = state.sosAlerts
+        .map(
+          (s) => `
+        <div class="item-row">
+          <span class="tag" style="background:#f8d7da;color:#842029;">SOS</span>
+          <strong>${escapeHtml(s.user)}</strong> (${escapeHtml(s.region)})<br>
+          <span>Ҳолат: ${escapeHtml(s.note)}</span><br>
+          <span>Координат: ${escapeHtml(s.coords)} | Вақт: ${escapeHtml(s.time)}</span>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    $("unlockAdminBtn").addEventListener("click", () => {
+      if ($("adminPassInput").value === ADMIN_ACCESS_CODE) {
+        state.adminUnlocked = true;
+        $("adminPanelBody").classList.remove("hidden");
+        renderAdminPanel();
+      } else {
+        alert("Рамзи Сар-Админ нодуруст аст.");
+      }
+    });
+
+    function renderAdminPanel() {
+      if (!state.adminUnlocked) return;
+
+      const pendingBox = $("pendingSpecialistsList");
+      const pending = state.specialists.filter((s) => !s.verified);
+      if (pending.length === 0) {
+        pendingBox.innerHTML = `<div class="item-row">Дархости нав барои тасдиқ нест.</div>`;
+      } else {
+        pendingBox.innerHTML = pending
+          .map(
+            (s) => `
+          <div class="item-row">
+            <strong>${escapeHtml(s.name)}</strong> — <span class="tag">${escapeHtml(s.profession)}</span><br>
+            <span>Шаҳр / Ноҳия: ${escapeHtml(s.region)} | Муассиса: ${escapeHtml(s.org)}</span><br>
+            <span>Нишон: ${escapeHtml(s.badge)} | Нарх: ${s.price} сомонӣ | Акс: ${escapeHtml(s.photoName)}</span><br>
+            <div style="margin-top:8px; display:flex; gap:8px;">
+              <button type="button" class="btn btn-success" onclick="approveSpecialist('${s.id}')">Тасдиқ кардан</button>
+              <button type="button" class="btn btn-danger" onclick="rejectSpecialist('${s.id}')">Рад кардан</button>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      const repBox = $("moderationReportsList");
+      if (state.reports.length === 0) {
+        repBox.innerHTML = `<div class="item-row">Шикояте сабт нашудааст.</div>`;
+      } else {
+        repBox.innerHTML = state.reports
+          .map(
+            (r) => `
+          <div class="item-row">
+            <strong>Аз ҷониби:</strong> ${escapeHtml(r.by)} (${escapeHtml(r.region)})<br>
+            <span>Сабаб: ${escapeHtml(r.reason)}</span><br>
+            <span style="color:var(--muted);font-size:0.8rem;">Вақт: ${escapeHtml(r.time)}</span>
+          </div>
+        `
+          )
+          .join("");
+      }
+    }
+
+    window.approveSpecialist = async function (id) {
+      try {
+        await updateDoc(doc(db, "specialists", id), { verified: true });
+      } catch (err) {
+        alert("Хатогӣ ҳангоми тасдиқ: " + err.message);
+      }
+    };
+
+    window.rejectSpecialist = async function (id) {
+      try {
+        await deleteDoc(doc(db, "specialists", id));
+      } catch (err) {
+        alert("Хатогӣ ҳангоми рад кардан: " + err.message);
+      }
+    };
+
+    updateGuards();
+  </script>
+</body>
+</html>
