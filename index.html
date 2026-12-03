@@ -458,7 +458,7 @@
                 </select>
                 <input type="text" id="regRegionInput" placeholder="Ё худатон шаҳр/ноҳияро нависед" required />
               </div>
-              <div class="hint-small">Метавонед аз рӯйхат интихоб кунед ё номи шаҳру ноҳияро худатон дастӣ нависед.</div>
+              <div class="hint-small">Аз рӯйхат интихоб кунед ё номи шаҳру ноҳияро худатон дастӣ нависед.</div>
             </div>
 
             <div class="form-group">
@@ -467,16 +467,21 @@
             </div>
 
             <div class="form-group">
-              <label for="regRole">Касб ё нақш дар платформа *</label>
-              <select id="regRole" required>
-                <option value="">-- Касб ё нақшро интихоб кунед --</option>
-                <option value="Шаҳрванд">Шаҳрванд</option>
-                <option value="Духтур (Табиб)">Духтур (Табиб)</option>
-                <option value="Корманди Бонк">Корманди Бонк</option>
-                <option value="Ҳуқуқшинос / Адвокат">Ҳуқуқшинос / Адвокат</option>
-                <option value="Коршиноси Кибербехатарӣ">Коршиноси Кибербехатарӣ</option>
-                <option value="Корманди Милитсия (ВКД)">Корманди Милитсия (ВКД)</option>
-              </select>
+              <label for="regRoleInput">Касб ё нақш дар платформа (ихтиёрӣ барои админ)</label>
+              <div class="combo-row">
+                <select id="regRoleSelect" aria-label="Интихоби касб ё нақш">
+                  <option value="">-- Интихоб накунед ё интихоб кунед --</option>
+                  <option value="Сар-Админ">Сар-Админ</option>
+                  <option value="Шаҳрванд">Шаҳрванд</option>
+                  <option value="Духтур (Табиб)">Духтур (Табиб)</option>
+                  <option value="Корманди Бонк">Корманди Бонк</option>
+                  <option value="Ҳуқуқшинос / Адвокат">Ҳуқуқшинос / Адвокат</option>
+                  <option value="Коршиноси Кибербехатарӣ">Коршиноси Кибербехатарӣ</option>
+                  <option value="Корманди Милитсия (ВКД)">Корманди Милитсия (ВКД)</option>
+                </select>
+                <input type="text" id="regRoleInput" placeholder="Касбро нависед ё холӣ гузоред" />
+              </div>
+              <div class="hint-small">Агар админ бошед, метавонед ин қисмро холӣ гузоред ё "Сар-Админ" нависед.</div>
             </div>
 
             <button type="submit" class="btn btn-primary">Сабти ном / Ворид шудан ба Firebase</button>
@@ -514,7 +519,7 @@
           <div class="card">
             <h2>Ворид кардани мутахассис (Барои санҷиши Сар-Админ)</h2>
             <p class="desc">
-              Ҳар мутахассис бо касби ҷудогона, шаҳру ноҳия (интихоб ё навиштани дастӣ), акси воқеӣ, нишон ва нархи хизматрасонӣ дар Firebase сабт мешавад.
+              Ҳар мутахассис бо касб ва шаҳру ноҳия (интихоб ё навиштани дастӣ), акси воқеӣ, нишон ва нархи хизматрасонӣ дар Firebase сабт мешавад.
             </p>
             <form id="specialistForm">
               <div class="form-group">
@@ -522,15 +527,18 @@
                 <input type="text" id="specName" placeholder="Ному насаби пурра" required />
               </div>
               <div class="form-group">
-                <label for="specProfession">Касби мутахассис *</label>
-                <select id="specProfession" required>
-                  <option value="">-- Касбро интихоб кунед --</option>
-                  <option value="Духтур (Табиб)">Духтур (Табиб)</option>
-                  <option value="Корманди Бонк">Корманди Бонк</option>
-                  <option value="Ҳуқуқшинос / Адвокат">Ҳуқуқшинос / Адвокат</option>
-                  <option value="Коршиноси Кибербехатарӣ">Коршиноси Кибербехатарӣ</option>
-                  <option value="Корманди Милитсия (ВКД)">Корманди Милитсия (ВКД)</option>
-                </select>
+                <label for="specProfessionInput">Касби мутахассис (интихоб кунед ё худатон нависед) *</label>
+                <div class="combo-row">
+                  <select id="specProfessionSelect" aria-label="Интихоби касби мутахассис">
+                    <option value="">-- Аз рӯйхат интихоб кунед --</option>
+                    <option value="Духтур (Табиб)">Духтур (Табиб)</option>
+                    <option value="Корманди Бонк">Корманди Бонк</option>
+                    <option value="Ҳуқуқшинос / Адвокат">Ҳуқуқшинос / Адвокат</option>
+                    <option value="Коршиноси Кибербехатарӣ">Коршиноси Кибербехатарӣ</option>
+                    <option value="Корманди Милитсия (ВКД)">Корманди Милитсия (ВКД)</option>
+                  </select>
+                  <input type="text" id="specProfessionInput" placeholder="Ё касбро худатон нависед" required />
+                </div>
               </div>
               <div class="form-group">
                 <label for="specRegionInput">Шаҳр ё ноҳия (интихоб кунед ё худатон нависед) *</label>
@@ -616,14 +624,14 @@
             <div class="grid-2" style="gap: 10px; margin-bottom: 12px;">
               <div class="form-group" style="margin-bottom: 0;">
                 <label for="filterProf">Филтр аз рӯи касб</label>
-                <select id="filterProf">
-                  <option value="ALL">Ҳамаи касбҳо</option>
-                  <option value="Духтур (Табиб)">Духтур (Табиб)</option>
-                  <option value="Корманди Бонк">Корманди Бонк</option>
-                  <option value="Ҳуқуқшинос / Адвокат">Ҳуқуқшинос / Адвокат</option>
-                  <option value="Коршиноси Кибербехатарӣ">Коршиноси Кибербехатарӣ</option>
-                  <option value="Корманди Милитсия (ВКД)">Корманди Милитсия (ВКД)</option>
-                </select>
+                <input type="text" id="filterProf" list="profSuggestions" placeholder="Касбро нависед ё интихоб кунед" />
+                <datalist id="profSuggestions">
+                  <option value="Духтур (Табиб)"></option>
+                  <option value="Корманди Бонк"></option>
+                  <option value="Ҳуқуқшинос / Адвокат"></option>
+                  <option value="Коршиноси Кибербехатарӣ"></option>
+                  <option value="Корманди Милитсия (ВКД)"></option>
+                </datalist>
               </div>
               <div class="form-group" style="margin-bottom: 0;">
                 <label for="filterRegion">Филтр аз рӯи шаҳр / ноҳия</label>
@@ -820,8 +828,7 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // Калидҳои пайвастшавии Firebase-и шумо (himoya-2a002)
-    const firebaseConfig = {
+  const firebaseConfig = {
   apiKey: "AIzaSyDkemHcQvcJe3z7mew8Xtuo-6EeioLHx9g",
   authDomain: "himoya-2a002.firebaseapp.com",
   projectId: "himoya-2a002",
@@ -869,7 +876,9 @@
     }
 
     linkSelectAndInput("regRegionSelect", "regRegionInput");
+    linkSelectAndInput("regRoleSelect", "regRoleInput");
     linkSelectAndInput("specRegionSelect", "specRegionInput");
+    linkSelectAndInput("specProfessionSelect", "specProfessionInput");
 
     function showAlert(containerId, message, type = "info") {
       const box = $(containerId);
@@ -945,7 +954,8 @@
       const badge = $("authStatusBadge");
 
       if (isLoggedIn) {
-        badge.textContent = `● Тасдиқшуда: ${state.currentUser.name} (${state.currentUser.role} • ${state.currentUser.region})`;
+        const roleLabel = state.currentUser.role || "Сар-Админ / Корбар";
+        badge.textContent = `● Тасдиқшуда: ${state.currentUser.name} (${roleLabel} • ${state.currentUser.region})`;
         badge.classList.add("verified");
       } else {
         badge.textContent = "● Регистратсия нашудааст";
@@ -985,7 +995,7 @@
           <strong>Email:</strong> ${escapeHtml(state.currentUser.email)}<br>
           <strong>Телефон:</strong> ${escapeHtml(state.currentUser.phone)}<br>
           <strong>Шаҳр / Ноҳия:</strong> ${escapeHtml(state.currentUser.region)}<br>
-          <strong>Касб / Нақш:</strong> ${escapeHtml(state.currentUser.role)}<br>
+          <strong>Касб / Нақш:</strong> ${escapeHtml(state.currentUser.role || "Нисбат дода нашудааст")}<br>
           <strong>UID дар Firebase:</strong> <code>${escapeHtml(state.currentUser.uid)}</code>
         `;
       }
@@ -1031,7 +1041,7 @@
             name: fbUser.email || "Корбари Firebase",
             phone: "",
             region: "Тоҷикистон",
-            role: "Шаҳрванд"
+            role: ""
           };
         }
         updateGuards();
@@ -1049,10 +1059,10 @@
       const phone = $("regPhone").value.trim();
       const region = $("regRegionInput").value.trim();
       const docId = $("regDocId").value.trim();
-      const role = $("regRole").value;
+      const role = $("regRoleInput").value.trim();
 
-      if (!name || !email || !password || !phone || !region || !docId || !role) {
-        showAlert("regAlert", "Ҳамаи майдонҳои ҳатмиро пур кунед.", "error");
+      if (!name || !email || !password || !phone || !region || !docId) {
+        showAlert("regAlert", "Майдонҳои ҳатмиро (ном, email, парол, телефон, шаҳру ноҳия, ҳуҷҷат) пур кунед.", "error");
         return;
       }
 
@@ -1104,9 +1114,10 @@
       e.preventDefault();
       if (!state.currentUser) return;
 
+      const profText = $("specProfessionInput").value.trim();
       const regionText = $("specRegionInput").value.trim();
-      if (!regionText) {
-        alert("Шаҳр ё ноҳияро интихоб кунед ё худатон нависед.");
+      if (!profText || !regionText) {
+        alert("Касб ва шаҳр ё ноҳияро интихоб кунед ё худатон нависед.");
         return;
       }
 
@@ -1119,7 +1130,7 @@
       try {
         await addDoc(collection(db, "specialists"), {
           name: $("specName").value.trim(),
-          profession: $("specProfession").value,
+          profession: profText,
           region: regionText,
           org: $("specOrg").value.trim(),
           badge: $("specBadge").value.trim(),
@@ -1136,15 +1147,15 @@
       }
     });
 
-    $("filterProf").addEventListener("change", renderSpecialists);
+    $("filterProf").addEventListener("input", renderSpecialists);
     $("filterRegion").addEventListener("input", renderSpecialists);
 
     function renderSpecialists() {
-      const profFilter = $("filterProf").value;
+      const profFilter = $("filterProf").value.trim().toLowerCase();
       const regionFilter = $("filterRegion").value.trim().toLowerCase();
       const verifiedSpecs = state.specialists.filter((s) => {
         if (!s.verified) return false;
-        const matchProf = profFilter === "ALL" || s.profession === profFilter;
+        const matchProf = !profFilter || (s.profession || "").toLowerCase().includes(profFilter);
         const matchRegion = !regionFilter || (s.region || "").toLowerCase().includes(regionFilter);
         return matchProf && matchRegion;
       });
@@ -1170,7 +1181,9 @@
       }
 
       const docSelect = $("appDoctorSelect");
-      const doctors = state.specialists.filter((s) => s.verified && s.profession === "Духтур (Табиб)");
+      const doctors = state.specialists.filter(
+        (s) => s.verified && (s.profession || "").toLowerCase().includes("духтур")
+      );
       docSelect.innerHTML =
         `<option value="">-- Аз духтурони тасдиқшуда интихоб кунед --</option>` +
         doctors
@@ -1281,7 +1294,7 @@
 
       try {
         await addDoc(collection(db, "messages"), {
-          sender: `${state.currentUser.name} (${state.currentUser.role})`,
+          sender: `${state.currentUser.name} (${state.currentUser.role || "Корбар"})`,
           senderUid: state.currentUser.uid,
           text: (text || "") + fileInfo,
           time: new Date().toLocaleTimeString(),
