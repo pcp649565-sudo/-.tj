@@ -302,6 +302,26 @@
       border-bottom: none;
     }
 
+    .thread-item {
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .thread-item:hover {
+      border-color: var(--primary);
+      background: #f0f6ff;
+    }
+
+    .thread-item.active-thread {
+      border-color: var(--primary);
+      background: #e7f1ff;
+    }
+
     .tag {
       display: inline-block;
       padding: 2px 8px;
@@ -508,19 +528,19 @@
         </div>
 
         <div class="card">
-          <h2>Қоидаҳои амният ва тасдиқи почта</h2>
+          <h2>Қоидаҳои амният ва чати шахсӣ</h2>
           <div class="list-box">
             <div class="item-row">
-              <strong>Тасдиқи Email ҳатмист:</strong> Ҳангоми сабти номи корбари нав ба почтаи ӯ номаи тасдиқ меравад, то почтаи қалбакӣ истифода нашавад.
+              <strong>Чати шахсӣ (1-ба-1):</strong> Ҳар як корбар танҳо бо Сар-Админ ё мутахассиси интихобшуда сӯҳбат мекунад; корбарони дигар паёмҳои ҳамдигарро намебинанд.
+            </div>
+            <div class="item-row">
+              <strong>Тасдиқи Email ҳатмист:</strong> Ҳангоми сабти номи корбари нав ба почтаи ӯ номаи тасдиқ меравад.
             </div>
             <div class="item-row">
               <strong>Пайвасти абрӣ:</strong> Лоиҳа ба <code>himoya-2a002</code> (Firebase Auth + Cloud Firestore) пайваст карда шудааст.
             </div>
             <div class="item-row">
               <strong>Тасдиқи мутахассис ва нарх:</strong> Мутахассис пас аз санҷиш ва тасдиқи Сар-Админ бо акси воқеӣ, нишон ва нархи ноҳияи худ ворид мешавад.
-            </div>
-            <div class="item-row">
-              <strong>Назорати чекҳо ва файлҳо:</strong> Чек ба чат фиристода мешавад ва сабтҳои база аз тағйири худсарона муҳофизат мешаванд.
             </div>
           </div>
         </div>
@@ -699,7 +719,7 @@
                 <label for="appReceiptFile">Акс ё PDF-и чек (то 3 МБ) *</label>
                 <input type="file" id="appReceiptFile" accept="image/jpeg,image/png,application/pdf" required />
               </div>
-              <button type="submit" class="btn btn-success">Сабти навбат ва фиристодани чек ба чат</button>
+              <button type="submit" class="btn btn-success">Сабти навбат ва фиристодани чек ба чати шахсӣ</button>
             </form>
           </div>
 
@@ -713,17 +733,26 @@
       </div>
     </section>
 
-    <!-- БАХШИ 4: ЧАТ ВА ЗАНГ -->
+    <!-- БАХШИ 4: ЧАТИ ШАХСӢ ВА ЗАНГ -->
     <section id="sec-chat" class="section">
       <div id="guard-chat" class="notice notice-warn">
         Барои истифодаи чат, фиристодани файл ва занг аввал регистратсия ва тасдиқи почтаро гузаред.
       </div>
       <div id="content-chat" class="hidden">
         <div class="card">
-          <h2>Чат, фиристодани файл ва занг</h2>
+          <h2>Чати шахсӣ (1-ба-1), файл ва занг</h2>
           <p class="desc">
-            Файлу расмҳо пеш аз фиристодан аз рӯи намуд ва ҳаҷм санҷида мешаванд. Дар сурати қаллобӣ ё сӯиистифода шикоят фиристодан мумкин аст.
+            Мисли WhatsApp: паёмҳои ҳар як сӯҳбат танҳо байни ду иштирокчӣ мемонанд ва корбарони дигар онро дида наметавонанд.
           </p>
+
+          <div class="form-group">
+            <label for="chatPartnerSelect">Бо кӣ сӯҳбат мекунед? *</label>
+            <select id="chatPartnerSelect">
+              <option value="super_admin">🛡️ Сар-Админ (Дастгирӣ ва назорат)</option>
+            </select>
+            <div id="activeChatInfo" class="hint-small">Ҳуҷраи фаъол: Сӯҳбати шахсӣ бо Сар-Админ</div>
+          </div>
+
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
             <button type="button" id="callBtn" class="btn btn-success">📞 Оғози занг</button>
             <button type="button" id="hangupBtn" class="btn btn-outline">📵 Анҷоми занг</button>
@@ -731,12 +760,12 @@
           </div>
           <div id="callStatus" class="notice notice-info">Ҳолати занг: Омода</div>
           <div id="chatMessages" class="list-box" style="margin-bottom: 14px;">
-            <div class="item-row">Чат омода аст. Паём ё файл фиристед.</div>
+            <div class="item-row">Сӯҳбати шахсӣ омода аст. Паём ё файл фиристед.</div>
           </div>
           <form id="chatForm">
             <div class="form-group">
               <label for="chatInput">Паём</label>
-              <input type="text" id="chatInput" placeholder="Паёми худро нависед..." />
+              <input type="text" id="chatInput" placeholder="Паёми шахсии худро нависед..." />
             </div>
             <div class="form-group">
               <label for="chatFile">Файл ё расм (JPG, PNG, PDF, MP3, OGG — то 5 МБ)</label>
@@ -786,7 +815,7 @@
         <div class="card">
           <h2>Панели назорати Сар-Админ</h2>
           <p class="desc">
-            Санҷиши дархостҳои мутахассисон (касб, акси воқеӣ, нишон, шаҳру ноҳия, нарх), назорати чекҳо ва баррасии шикоятҳои зидди фиреб.
+            Санҷиши дархостҳои мутахассисон, сӯҳбати шахсӣ бо ҳар як корбар, назорати чекҳо ва баррасии шикоятҳои зидди фиреб.
           </p>
           <div class="form-group">
             <label for="adminPassInput">Рамзи назоратии Сар-Админ</label>
@@ -795,9 +824,35 @@
               <button type="button" id="unlockAdminBtn" class="btn btn-primary">Тасдиқ</button>
             </div>
           </div>
+
           <div id="adminPanelBody" class="hidden">
+            <h3>💬 Сӯҳбат бо корбарон (Алоҳида барои ҳар кас)</h3>
+            <div class="grid-2" style="margin-bottom: 18px;">
+              <div>
+                <div class="hint-small" style="margin-bottom:6px;">Корбароне, ки бо Сар-Админ сӯҳбат кардаанд:</div>
+                <div id="adminUserThreadsList" class="list-box">
+                  <div class="item-row">Ҳоло сӯҳбате бо корбарон нест.</div>
+                </div>
+              </div>
+              <div>
+                <div id="adminActiveThreadTitle" class="notice notice-info" style="margin-bottom:8px;">
+                  Корбарро интихоб кунед
+                </div>
+                <div id="adminThreadMessagesBox" class="list-box" style="margin-bottom:10px; max-height:200px;">
+                  <div class="item-row">Паёмҳо ин ҷо нишон дода мешаванд.</div>
+                </div>
+                <form id="adminReplyForm">
+                  <div class="form-group" style="margin-bottom:8px;">
+                    <input type="text" id="adminReplyInput" placeholder="Ҷавоби Сар-Админ ба корбари интихобшуда..." />
+                  </div>
+                  <button type="submit" class="btn btn-success">Фиристодани ҷавоб ба корбар</button>
+                </form>
+              </div>
+            </div>
+
             <h3>Мутахассисон дар интизори тасдиқ</h3>
             <div id="pendingSpecialistsList" class="list-box" style="margin-bottom: 16px;"></div>
+
             <h3>Шикоятҳо ва ҳолатҳои қаллобӣ</h3>
             <div id="moderationReportsList" class="list-box"></div>
           </div>
@@ -847,7 +902,8 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-  const firebaseConfig = {
+
+   const firebaseConfig = {
   apiKey: "AIzaSyDkemHcQvcJe3z7mew8Xtuo-6EeioLHx9g",
   authDomain: "himoya-2a002.firebaseapp.com",
   projectId: "himoya-2a002",
@@ -856,7 +912,6 @@
   appId: "1:663499941135:web:2b2edc09488ed874848a7a",
   measurementId: "G-QTCD5ZXNGL"
 };
-
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -876,6 +931,8 @@
       currentUser: null,
       emailVerified: false,
       adminUnlocked: false,
+      selectedAdminTargetUid: null,
+      selectedAdminTargetLabel: "",
       specialists: [],
       receipts: [],
       messages: [],
@@ -916,6 +973,30 @@
         .replace(/"/g, "&quot;");
     }
 
+    function isSuperAdminUser(user) {
+      return Boolean(user && (user.email || "").toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase());
+    }
+
+    function buildPrivateChatId(uidA, partnerKey) {
+      if (partnerKey === "super_admin") {
+        return `dm_admin_${uidA}`;
+      }
+      const pair = [String(uidA), String(partnerKey)].sort();
+      return `dm_${pair[0]}_${pair[1]}`;
+    }
+
+    function getActiveChatRoom() {
+      const sel = $("chatPartnerSelect");
+      const partnerKey = sel && sel.value ? sel.value : "super_admin";
+      const partnerName = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : "Сар-Админ";
+      const uid = state.currentUser ? state.currentUser.uid : "guest";
+      return {
+        partnerKey,
+        partnerName,
+        chatId: buildPrivateChatId(uid, partnerKey)
+      };
+    }
+
     function clearListeners() {
       state.unsubscribers.forEach((unsub) => {
         try {
@@ -933,6 +1014,7 @@
           .map((d) => ({ id: d.id, ...d.data() }))
           .filter((item) => item.status !== "initialized");
         renderSpecialists();
+        renderChatPartners();
         renderAdminPanel();
       });
 
@@ -950,6 +1032,7 @@
             .map((d) => ({ id: d.id, ...d.data() }))
             .filter((item) => item.status !== "initialized");
           renderMessages();
+          renderAdminUserThreads();
         },
         () => {
           onSnapshot(collection(db, "messages"), (snap) => {
@@ -957,6 +1040,7 @@
               .map((d) => ({ id: d.id, ...d.data() }))
               .filter((item) => item.status !== "initialized");
             renderMessages();
+            renderAdminUserThreads();
           });
         }
       );
@@ -973,8 +1057,7 @@
 
     function hasFullAccess() {
       if (!state.currentUser) return false;
-      const isSuperAdmin = (state.currentUser.email || "").toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase();
-      return state.emailVerified || isSuperAdmin;
+      return state.emailVerified || isSuperAdminUser(state.currentUser);
     }
 
     function updateGuards() {
@@ -1026,6 +1109,9 @@
       });
 
       if (unlocked) {
+        renderChatPartners();
+        renderMessages();
+        renderAdminUserThreads();
         $("profileSummary").innerHTML = `
           <strong>Ном:</strong> ${escapeHtml(state.currentUser.name)}<br>
           <strong>Email:</strong> ${escapeHtml(state.currentUser.email)} (Тасдиқшуда)<br>
@@ -1036,6 +1122,39 @@
         `;
       }
     }
+
+    function renderChatPartners() {
+      const sel = $("chatPartnerSelect");
+      if (!sel || !state.currentUser) return;
+
+      const prevValue = sel.value || "super_admin";
+      const options = [
+        `<option value="super_admin">🛡️ Сар-Админ (Дастгирӣ ва назорат)</option>`
+      ];
+
+      const verifiedSpecs = state.specialists.filter((s) => s.verified);
+      verifiedSpecs.forEach((s) => {
+        const partnerId = s.submittedByUid && s.submittedByUid !== state.currentUser.uid
+          ? s.submittedByUid
+          : `spec_${s.id}`;
+        options.push(
+          `<option value="${escapeHtml(partnerId)}">${escapeHtml(s.name)} — ${escapeHtml(s.profession)} (${escapeHtml(s.region)})</option>`
+        );
+      });
+
+      sel.innerHTML = options.join("");
+      const exists = Array.from(sel.options).some((o) => o.value === prevValue);
+      sel.value = exists ? prevValue : "super_admin";
+
+      const room = getActiveChatRoom();
+      $("activeChatInfo").textContent = `Ҳуҷраи шахсии фаъол: ${room.partnerName} (Танҳо байни шумо ва мусоҳиб)`;
+    }
+
+    $("chatPartnerSelect").addEventListener("change", () => {
+      const room = getActiveChatRoom();
+      $("activeChatInfo").textContent = `Ҳуҷраи шахсии фаъол: ${room.partnerName} (Танҳо байни шумо ва мусоҳиб)`;
+      renderMessages();
+    });
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1193,6 +1312,7 @@
       state.currentUser = null;
       state.emailVerified = false;
       state.adminUnlocked = false;
+      state.selectedAdminTargetUid = null;
       $("adminPanelBody").classList.add("hidden");
       $("registerForm").reset();
       updateGuards();
@@ -1308,6 +1428,7 @@
 
       const lockedPrice = Number($("appLockedPrice").value || 0);
       const receiptCode = $("appReceiptCode").value.trim();
+      const privateChatId = buildPrivateChatId(state.currentUser.uid, "super_admin");
 
       try {
         await addDoc(collection(db, "appointments_receipts"), {
@@ -1323,14 +1444,20 @@
         });
 
         await addDoc(collection(db, "messages"), {
+          chatId: privateChatId,
+          userUid: state.currentUser.uid,
+          userName: state.currentUser.name,
+          partnerKey: "super_admin",
+          participants: [state.currentUser.uid, "super_admin"],
           sender: "СИСТЕМА (ЧЕК)",
+          senderUid: state.currentUser.uid,
           text: `Чек сабт шуд: ${receiptCode} | Нархи қайдшуда: ${lockedPrice} сомонӣ | Духтур: ${opt.textContent} | Файл: ${file.name}`,
           time: new Date().toLocaleTimeString(),
           createdAtMs: Date.now()
         });
 
         $("appointmentForm").reset();
-        alert("Навбат ва нархи сабтшуда бо чек дар Firebase сабт гардид.");
+        alert("Навбат ва нархи сабтшуда бо чек ба сӯҳбати шахсии шумо сабт гардид.");
       } catch (err) {
         alert("Хатогӣ ҳангоми сабти чек: " + err.message);
       }
@@ -1382,8 +1509,15 @@
         fileInfo = ` [Файл: ${file.name}, ${(file.size / 1024).toFixed(1)} КБ]`;
       }
 
+      const room = getActiveChatRoom();
+
       try {
         await addDoc(collection(db, "messages"), {
+          chatId: room.chatId,
+          userUid: state.currentUser.uid,
+          userName: state.currentUser.name,
+          partnerKey: room.partnerKey,
+          participants: [state.currentUser.uid, room.partnerKey],
           sender: `${state.currentUser.name} (${state.currentUser.role || "Корбар"})`,
           senderUid: state.currentUser.uid,
           text: (text || "") + fileInfo,
@@ -1399,11 +1533,28 @@
 
     function renderMessages() {
       const box = $("chatMessages");
-      if (state.messages.length === 0) {
-        box.innerHTML = `<div class="item-row">Чат омода аст. Паём ё файл фиристед.</div>`;
+      if (!state.currentUser) {
+        box.innerHTML = `<div class="item-row">Барои дидани чати шахсӣ ворид шавед.</div>`;
         return;
       }
-      box.innerHTML = state.messages
+
+      const room = getActiveChatRoom();
+      const uid = state.currentUser.uid;
+
+      const privateMsgs = state.messages.filter((m) => {
+        if (!m.chatId) return false;
+        const isParticipant = Array.isArray(m.participants)
+          ? m.participants.includes(uid)
+          : m.senderUid === uid || m.chatId.includes(uid);
+        return isParticipant && m.chatId === room.chatId;
+      });
+
+      if (privateMsgs.length === 0) {
+        box.innerHTML = `<div class="item-row">Дар ин сӯҳбати шахсӣ (${escapeHtml(room.partnerName)}) ҳоло паёме нест. Паёмҳои шумо ба дигарон нишон дода намешаванд.</div>`;
+        return;
+      }
+
+      box.innerHTML = privateMsgs
         .map(
           (m) => `
         <div class="item-row">
@@ -1417,8 +1568,9 @@
     }
 
     $("callBtn").addEventListener("click", () => {
+      const room = getActiveChatRoom();
       $("callStatus").className = "notice notice-ok";
-      $("callStatus").textContent = `Ҳолати занг: Занг бо иштироки ${state.currentUser.name} фаъол аст.`;
+      $("callStatus").textContent = `Ҳолати занг: Занги шахсӣ бо ${room.partnerName} фаъол аст.`;
     });
 
     $("hangupBtn").addEventListener("click", () => {
@@ -1505,8 +1657,120 @@
       }
     });
 
+    function renderAdminUserThreads() {
+      if (!state.adminUnlocked) return;
+      const threadsBox = $("adminUserThreadsList");
+      const msgBox = $("adminThreadMessagesBox");
+      const titleBox = $("adminActiveThreadTitle");
+      if (!threadsBox || !msgBox || !titleBox) return;
+
+      const userMap = new Map();
+      state.messages.forEach((m) => {
+        if (m.chatId && String(m.chatId).startsWith("dm_admin_")) {
+          const uid = m.userUid || String(m.chatId).replace("dm_admin_", "");
+          if (!uid) return;
+          const label = m.userName || (m.senderUid === uid ? m.sender : `Корбар (${uid.slice(0, 6)})`);
+          const lastText = m.text || "";
+          userMap.set(uid, {
+            uid,
+            label,
+            lastText,
+            lastTime: m.time || ""
+          });
+        }
+      });
+
+      const users = Array.from(userMap.values());
+      if (users.length === 0) {
+        threadsBox.innerHTML = `<div class="item-row">Ҳоло сӯҳбате бо корбарон нест.</div>`;
+        msgBox.innerHTML = `<div class="item-row">Паёмҳо ин ҷо нишон дода мешаванд.</div>`;
+        return;
+      }
+
+      if (!state.selectedAdminTargetUid || !userMap.has(state.selectedAdminTargetUid)) {
+        state.selectedAdminTargetUid = users[0].uid;
+        state.selectedAdminTargetLabel = users[0].label;
+      }
+
+      threadsBox.innerHTML = users
+        .map((u) => {
+          const isActive = u.uid === state.selectedAdminTargetUid;
+          return `
+            <div class="thread-item ${isActive ? "active-thread" : ""}" onclick="selectAdminUserThread('${escapeHtml(u.uid)}', '${escapeHtml(u.label)}')">
+              <strong>${escapeHtml(u.label)}</strong> <span style="color:var(--muted);font-size:0.78rem;">(${escapeHtml(u.lastTime)})</span><br>
+              <span style="color:var(--muted);font-size:0.84rem;">${escapeHtml(u.lastText.slice(0, 70))}</span>
+            </div>
+          `;
+        })
+        .join("");
+
+      const targetChatId = `dm_admin_${state.selectedAdminTargetUid}`;
+      titleBox.textContent = `Сӯҳбати шахсӣ бо: ${state.selectedAdminTargetLabel}`;
+
+      const threadMsgs = state.messages.filter((m) => m.chatId === targetChatId);
+      if (threadMsgs.length === 0) {
+        msgBox.innerHTML = `<div class="item-row">Паёмҳо ёфт нашуданд.</div>`;
+      } else {
+        msgBox.innerHTML = threadMsgs
+          .map(
+            (m) => `
+          <div class="item-row">
+            <strong>${escapeHtml(m.sender)}</strong> <span style="color:var(--muted);font-size:0.8rem;">(${escapeHtml(m.time)})</span><br>
+            <span>${escapeHtml(m.text)}</span>
+          </div>
+        `
+          )
+          .join("");
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }
+    }
+
+    window.selectAdminUserThread = function (uid, label) {
+      state.selectedAdminTargetUid = uid;
+      state.selectedAdminTargetLabel = label;
+      renderAdminUserThreads();
+    };
+
+    $("adminReplyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.adminUnlocked || !state.currentUser) return;
+      if (!state.selectedAdminTargetUid) {
+        alert("Аввал корбарро аз рӯйхат интихоб кунед.");
+        return;
+      }
+
+      const replyText = $("adminReplyInput").value.trim();
+      if (!replyText) {
+        alert("Паёми ҷавобро нависед.");
+        return;
+      }
+
+      const targetChatId = `dm_admin_${state.selectedAdminTargetUid}`;
+
+      try {
+        await addDoc(collection(db, "messages"), {
+          chatId: targetChatId,
+          userUid: state.selectedAdminTargetUid,
+          userName: state.selectedAdminTargetLabel,
+          partnerKey: "super_admin",
+          participants: [state.selectedAdminTargetUid, "super_admin", state.currentUser.uid],
+          sender: "🛡️ Сар-Админ",
+          senderUid: state.currentUser.uid,
+          text: replyText,
+          time: new Date().toLocaleTimeString(),
+          createdAtMs: Date.now()
+        });
+        $("adminReplyInput").value = "";
+        renderAdminUserThreads();
+      } catch (err) {
+        alert("Хатогӣ ҳангоми фиристодани ҷавоб: " + err.message);
+      }
+    });
+
     function renderAdminPanel() {
       if (!state.adminUnlocked) return;
+
+      renderAdminUserThreads();
 
       const pendingBox = $("pendingSpecialistsList");
       const pending = state.specialists.filter((s) => !s.verified);
